@@ -1,0 +1,19 @@
+# AIGC START
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# 部署类型：静态站点（Vue SPA）
+services:
+  - type: web
+    name: attendance-system
+    runtime: static
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "20.11.0"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+# AIGC END
